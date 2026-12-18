@@ -1,0 +1,27 @@
+# Environment configuration
+backend/src/main/resources/application.properties
+
+# Build files
+backend/target/
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables
+.env
+.env.*
+
+# Backend build files
+backend/target/
+
+# Database credentials
+backend/src/main/resources/application.properties
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment files
+.env
+.env.*
