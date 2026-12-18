@@ -8,9 +8,12 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import NotFound from "../pages/NotFound";
 
+import Companies from "../pages/Companies";
+
 function AppRoutes() {
   return (
     <Routes>
+      <Route path="/companies" element={<Companies />} />
       <Route path="/" element={<Home />} />
       <Route path="/jobs" element={<Jobs />} />
       <Route path="/jobs/:id" element={<JobDetails />} />

@@ -1,8 +1,27 @@
+
+import Hero from "../components/home/Hero";
+import JobSearch from "../components/home/JobSearch";
+import TrustedCompanies from "../components/home/TrustedCompanies";
+import JobCategories from "../components/home/JobCategories";
+import FeaturedJobs from "../components/home/FeaturedJobs";
+import HowItWorks from "../components/home/HowItWorks";
+import WhyChooseUs from "../components/home/WhyChooseUs";
+import Testimonials from "../components/home/Testimonials";
+import CallToAction from "../components/home/CallToAction";
+
 function Home() {
   return (
-    <div>
-      <h1>Welcome to Job Portal</h1>
-    </div>
+    <main>
+      <Hero />
+      <JobSearch />
+      <TrustedCompanies />
+      <JobCategories />
+      <FeaturedJobs />
+      <HowItWorks />
+      <WhyChooseUs/>
+      <Testimonials/>
+      <CallToAction/>
+    </main>
   );
 }
 
