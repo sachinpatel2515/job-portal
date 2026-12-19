@@ -37,7 +37,7 @@ function Footer() {
                     name: "Create Account",
                     path: "/register?role=jobseeker",
                 },
-                { name: "Saved Jobs", upcoming: true },
+                { name: "Saved Jobs", path: "/saved-jobs" },
                 { name: "My Applications", upcoming: true },
             ],
         },

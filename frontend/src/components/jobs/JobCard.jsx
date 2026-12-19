@@ -39,9 +39,11 @@ function JobCard({ job, isSaved, onToggleSave }) {
         {/* Save Job Button */}
         <button
           type="button"
+          aria-label={`Save job: ${job.title}`}
           onClick={() => onToggleSave(job.id)}
-          aria-label={isSaved ? "Remove saved job" : "Save job"}
+          // aria-label={isSaved ? "Remove saved job" : "Save job"}
           aria-pressed={isSaved}
+          title={isSaved ? "Remove saved job" : "Save job"}
           className={`p-2.5 rounded-lg cursor-pointer transition-colors ${
             isSaved
               ? "bg-blue-100 text-blue-600"
@@ -112,6 +114,7 @@ function JobCard({ job, isSaved, onToggleSave }) {
 
         <Link
           to={`/jobs/${job.id}`}
+          aria-label={`View details for ${job.title}`}
           className="flex items-center justify-center gap-2 w-full px-5 py-3 border border-blue-600 text-blue-600 font-semibold rounded-lg hover:bg-blue-600 hover:text-white transition-colors duration-300"
         >
           View Details
