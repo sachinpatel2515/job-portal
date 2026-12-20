@@ -1,33 +1,102 @@
+
+import { lazy, Suspense } from "react";
+
 import { Routes, Route } from "react-router-dom";
 
-import Home from "../pages/Home";
-import Jobs from "../pages/Jobs";
-import JobDetails from "../pages/JobDetails";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-import Dashboard from "../pages/Dashboard";
-import NotFound from "../pages/NotFound";
-import Companies from "../pages/Companies";
-import SavedJobs from "../pages/SavedJobs";
-import CompanyDetails from "../pages/CompanyDetails";
+import PageLoader from "../components/common/PageLoader";
+
+// Lazy-loaded pages
+const Home = lazy(() => import("../pages/Home"));
+
+const Jobs = lazy(() => import("../pages/Jobs"));
+
+const JobDetails = lazy(() =>
+  import("../pages/JobDetails")
+);
+
+const Companies = lazy(() =>
+  import("../pages/Companies")
+);
+
+const CompanyDetails = lazy(() =>
+  import("../pages/CompanyDetails")
+);
+
+const SavedJobs = lazy(() =>
+  import("../pages/SavedJobs")
+);
+
+const Login = lazy(() => import("../pages/Login"));
+
+const Register = lazy(() =>
+  import("../pages/Register")
+);
+
+const ForgotPassword = lazy(() =>
+  import("../pages/ForgotPassword")
+);
+
+const Dashboard = lazy(() =>
+  import("../pages/Dashboard")
+);
+
+const NotFound = lazy(() =>
+  import("../pages/NotFound")
+);
 
 function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/jobs" element={<Jobs />} />
-      <Route path="/jobs/:id" element={<JobDetails />} />
-      <Route path="/companies" element={<Companies />} />
-      <Route
-        path="/companies/:slug"
-        element={<CompanyDetails />}
-      />
-      <Route path="/saved-jobs" element={<SavedJobs />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/jobs" element={<Jobs />} />
+
+        <Route
+          path="/jobs/:id"
+          element={<JobDetails />}
+        />
+
+        <Route
+          path="/companies"
+          element={<Companies />}
+        />
+
+        <Route
+          path="/companies/:slug"
+          element={<CompanyDetails />}
+        />
+
+        <Route
+          path="/saved-jobs"
+          element={<SavedJobs />}
+        />
+
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
+
+        <Route path="*" element={<NotFound />} />
+
+      </Routes>
+    </Suspense>
   );
 }
 
