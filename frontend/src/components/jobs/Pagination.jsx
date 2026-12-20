@@ -10,6 +10,7 @@ function Pagination({
   totalJobs,
   pageSize,
   onPageChange,
+  itemLabel = "jobs",
 }) {
 
   if (totalJobs === 0) {
@@ -83,14 +84,14 @@ function Pagination({
           {totalJobs}
         </span>
 
-        {" "}jobs
+        {" "} {itemLabel}
 
       </p>
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
         <nav
-          aria-label="Job results pagination"
+          aria-label={`${itemLabel} pagination`}
           className="flex flex-wrap items-center justify-center gap-2"
         >
 
