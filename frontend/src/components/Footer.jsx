@@ -26,7 +26,7 @@ function Footer() {
                 { name: "Home", path: "/" },
                 { name: "Find Jobs", path: "/jobs" },
                 { name: "Companies", path: "/companies" },
-                { name: "About Us", path: "/about", upcoming: true },
+                { name: "About Us", path: "/about" },
             ],
         },
         {

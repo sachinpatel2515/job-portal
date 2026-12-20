@@ -5,10 +5,13 @@ import { Routes, Route } from "react-router-dom";
 
 import PageLoader from "../components/common/PageLoader";
 
+
 // Lazy-loaded pages
 const Home = lazy(() => import("../pages/Home"));
 
 const Jobs = lazy(() => import("../pages/Jobs"));
+
+const About = lazy(() => import("../pages/About"));
 
 const JobDetails = lazy(() =>
   import("../pages/JobDetails")
@@ -92,7 +95,7 @@ function AppRoutes() {
           path="/dashboard"
           element={<Dashboard />}
         />
-
+        <Route path="/about" element={<About />} />
         <Route path="*" element={<NotFound />} />
 
       </Routes>
