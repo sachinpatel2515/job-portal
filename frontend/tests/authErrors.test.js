@@ -164,3 +164,54 @@ test("does not mutate the original error", () => {
     original
   );
 });
+
+
+test("handles registration conflict", () => {
+  assert.equal(
+    getAuthErrorMessage({
+      response: { status: 409 },
+    }),
+    "Unable to complete registration with these details. Please check your information or try signing in."
+  );
+});
+
+test("handles registration validation failure", () => {
+  assert.equal(
+    getAuthErrorMessage({
+      response: { status: 422 },
+    }),
+    "Some information is invalid. Please review your details."
+  );
+});
+
+test("does not expose conflict response details", () => {
+  const message = getAuthErrorMessage({
+    response: {
+      status: 409,
+      data: {
+        message: "Internal database exception",
+      },
+    },
+  });
+
+  assert.equal(
+    message.includes("Internal database exception"),
+    false
+  );
+});
+
+test("does not expose raw validation errors", () => {
+  const message = getAuthErrorMessage({
+    response: {
+      status: 422,
+      data: {
+        message: "Internal validation exception",
+      },
+    },
+  });
+
+  assert.equal(
+    message.includes("Internal validation exception"),
+    false
+  );
+});

@@ -1,7 +1,6 @@
 
 export function getAuthErrorMessage(error) {
-  const status =
-    error?.response?.status;
+  const status = error?.response?.status;
 
   switch (status) {
     case 400:
@@ -12,6 +11,12 @@ export function getAuthErrorMessage(error) {
 
     case 403:
       return "You are not authorized to perform this action.";
+
+    case 409:
+      return "Unable to complete registration with these details. Please check your information or try signing in.";
+
+    case 422:
+      return "Some information is invalid. Please review your details.";
 
     case 429:
       return "Too many attempts. Please try again later.";

@@ -263,3 +263,232 @@ test("recovery request errors propagate to submission hook", async () => {
     /Request failed/
   );
 });
+
+
+const validRegistrationForm = {
+  fullName: "Demo User",
+  email: "demo@example.com",
+  phone: "9876543210",
+  companyName: "TechNova",
+  password: "DemoPassword@12345",
+  confirmPassword: "DemoPassword@12345",
+  acceptTerms: true,
+  acknowledgePrivacy: true,
+};
+
+test("development registration creates no account", async () => {
+  const service = createAuthService({
+    enabled: false,
+  });
+
+  const result = await service.register(
+    validRegistrationForm, "jobseeker"
+  );
+
+  assert.equal(result.mode, "development");
+  assert.equal(result.registered, false);
+});
+
+test("development registration makes no API request", async () => {
+  let calls = 0;
+
+  const service = createAuthService({
+    enabled: false,
+    client: {
+      async post() {
+        calls++;
+      },
+    },
+  });
+
+  await service.register(
+    validRegistrationForm, "jobseeker"
+  );
+
+  assert.equal(calls, 0);
+});
+
+test("calls correct registration endpoint", async () => {
+  let requestedEndpoint;
+
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post(endpoint) {
+        requestedEndpoint = endpoint;
+
+        return {
+          status: 201,
+          data: { registered: true },
+        };
+      },
+    },
+  });
+
+  await service.register(
+    validRegistrationForm, "jobseeker"
+  );
+
+  assert.equal(requestedEndpoint, "/auth/register");
+});
+
+test("sends correct job seeker payload", async () => {
+  let requestedPayload;
+
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post(endpoint, payload) {
+        requestedPayload = payload;
+
+        return {
+          status: 201,
+          data: { registered: true },
+        };
+      },
+    },
+  });
+
+  await service.register(
+    validRegistrationForm, "jobseeker"
+  );
+
+  assert.equal(requestedPayload.role, "jobseeker");
+
+  assert.equal(
+    Object.hasOwn(requestedPayload, "companyName"),
+    false
+  );
+
+  assert.equal(
+    Object.hasOwn(requestedPayload, "confirmPassword"),
+    false
+  );
+});
+
+test("sends correct employer payload", async () => {
+  let requestedPayload;
+
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post(endpoint, payload) {
+        requestedPayload = payload;
+
+        return {
+          status: 201,
+          data: { registered: true },
+        };
+      },
+    },
+  });
+
+  await service.register(
+    validRegistrationForm, "employer"
+  );
+
+  assert.equal(requestedPayload.role, "employer");
+  assert.equal(requestedPayload.companyName, "TechNova");
+});
+
+test("returns successful registration result", async () => {
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post() {
+        return {
+          status: 201,
+          data: { registered: true },
+        };
+      },
+    },
+  });
+
+  const result = await service.register(
+    validRegistrationForm, "jobseeker"
+  );
+
+  assert.equal(result.mode, "api");
+  assert.equal(result.registered, true);
+});
+
+test("rejects unexpected registration status", async () => {
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post() {
+        return {
+          status: 200,
+          data: { registered: true },
+        };
+      },
+    },
+  });
+
+  await assert.rejects(() =>
+    service.register(
+      validRegistrationForm, "jobseeker"
+    )
+  );
+});
+
+test("rejects unsuccessful registration response", async () => {
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post() {
+        return {
+          status: 201,
+          data: { registered: false },
+        };
+      },
+    },
+  });
+
+  await assert.rejects(() =>
+    service.register(
+      validRegistrationForm, "jobseeker"
+    )
+  );
+});
+
+test("propagates registration API errors", async () => {
+  const error = {
+    response: { status: 409 },
+  };
+
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post() {
+        throw error;
+      },
+    },
+  });
+
+  await assert.rejects(
+    () => service.register(
+      validRegistrationForm, "jobseeker"
+    ),
+    (receivedError) => receivedError === error
+  );
+});
+
+test("invalid registration makes no API request", async () => {
+  let calls = 0;
+
+  const service = createAuthService({
+    enabled: true,
+    client: {
+      async post() {
+        calls++;
+      },
+    },
+  });
+
+  await assert.rejects(() =>
+    service.register({}, "jobseeker")
+  );
+
+  assert.equal(calls, 0);
+});
