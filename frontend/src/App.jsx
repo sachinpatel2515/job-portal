@@ -3,13 +3,13 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
 import SkipToContent from "./components/common/SkipToContent";
-
+import RouteAccessibility from "./components/common/RouteAccessibility";
 import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
     <div className="flex flex-col min-h-screen">
-
+      <RouteAccessibility />
       <SkipToContent />
 
       <Navbar />

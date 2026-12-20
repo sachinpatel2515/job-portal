@@ -1,26 +1,25 @@
+
 @import "tailwindcss";
 
 /* Keyboard accessibility */
-:where(a,
-    button,
-    input,
-    select,
-    textarea,
-    [tabindex]):focus-visible {
+
+:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 4px;
 }
 
-/* Disabled controls */
-button:disabled {
+/* Disabled interactive elements */
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
     cursor: not-allowed;
 }
 
 /* Respect reduced motion preferences */
+
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto !important;
-    }
 
     *,
     *::before,
@@ -28,5 +27,7 @@ button:disabled {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
+
 }

@@ -1,0 +1,117 @@
+
+/* Floating briefcase animation */
+
+@keyframes error-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Rotating orbit animation */
+
+@keyframes error-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Decorative sparkle animation */
+
+@keyframes error-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Ground shadow animation */
+
+@keyframes error-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scaleX(0.85);
+    opacity: 0.2;
+  }
+}
+
+/* Entrance animation */
+
+@keyframes error-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation classes */
+
+.error-illustration {
+  animation: error-entrance 0.7s ease-out both;
+}
+
+.error-float {
+  animation: error-float 3s ease-in-out infinite;
+}
+
+.error-float-delayed {
+  animation: error-float 4s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+.error-orbit {
+  transform-origin: 300px 155px;
+  animation: error-orbit 24s linear infinite;
+}
+
+.error-pulse {
+  animation: error-pulse 3s ease-in-out infinite;
+}
+
+.error-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: error-shadow 3s ease-in-out infinite;
+}
+
+/* Manual animation control */
+
+.error-animation-paused,
+.error-animation-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .error-illustration,
+  .error-float,
+  .error-float-delayed,
+  .error-orbit,
+  .error-pulse,
+  .error-shadow {
+    animation: none !important;
+  }
+}
