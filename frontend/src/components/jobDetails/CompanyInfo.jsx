@@ -62,9 +62,8 @@ function CompanyInfo({ job }) {
       icon: BriefcaseBusiness,
       label: "Sample Job Listings",
       value: company
-        ? `${jobCount} ${
-            jobCount === 1 ? "Listing" : "Listings"
-          }`
+        ? `${jobCount} ${jobCount === 1 ? "Listing" : "Listings"
+        }`
         : "Not specified",
     },
   ];
@@ -108,15 +107,13 @@ function CompanyInfo({ job }) {
           {/* Company Logo */}
           <div
             aria-hidden="true"
-            className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-bold shrink-0 ${
-              company?.background ||
+            className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-bold shrink-0 ${company?.background ||
               job.background ||
               "bg-blue-100"
-            } ${
-              company?.color ||
+              } ${company?.color ||
               job.color ||
               "text-blue-600"
-            }`}
+              }`}
           >
             {company?.initial ||
               job.initial ||
@@ -193,7 +190,22 @@ function CompanyInfo({ job }) {
             aria-hidden="true"
           />
 
-        </Link>
+        </Link>{company?.slug && (
+          <Link
+            to={`/companies/${company.slug}`}
+            className="inline-flex items-center justify-center gap-2 border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold rounded-xl px-5 py-3 transition-colors"
+          >
+
+            View Company Profile
+
+            <ArrowRight
+              size={18}
+              aria-hidden="true"
+            />
+
+          </Link>
+        )}
+
 
         {/* Company Information Notice */}
         <div className="flex items-start gap-2.5 mt-5">

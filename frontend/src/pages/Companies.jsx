@@ -23,7 +23,7 @@ function Companies() {
 
   const [searchParams, setSearchParams] =
     useSearchParams();
-  const isLoading = true;
+  const isLoading = false;
 
   // Read search values directly from URL
   const keyword =

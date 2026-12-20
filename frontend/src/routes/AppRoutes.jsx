@@ -7,9 +7,9 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import NotFound from "../pages/NotFound";
-
 import Companies from "../pages/Companies";
 import SavedJobs from "../pages/SavedJobs";
+import CompanyDetails from "../pages/CompanyDetails";
 
 function AppRoutes() {
   return (
@@ -18,6 +18,10 @@ function AppRoutes() {
       <Route path="/jobs" element={<Jobs />} />
       <Route path="/jobs/:id" element={<JobDetails />} />
       <Route path="/companies" element={<Companies />} />
+      <Route
+        path="/companies/:slug"
+        element={<CompanyDetails />}
+      />
       <Route path="/saved-jobs" element={<SavedJobs />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
