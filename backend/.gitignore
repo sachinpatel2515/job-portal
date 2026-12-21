@@ -33,8 +33,6 @@ build/
 .vscode/
 
 
-# Environment configuration
-backend/src/main/resources/application.properties
 
 # Build files
 backend/target/
@@ -46,3 +44,13 @@ frontend/dist/
 # Environment variables
 .env
 .env.*
+
+# Private environment configuration
+.env
+.env.*
+!.env.example
+
+# Local Spring Boot configuration
+application-local.properties
+application-local.yml
+application-local.yaml
