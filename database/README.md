@@ -163,6 +163,23 @@ restricted foreign key deletion rules.
 
 ## 11. Database Indexes
 
+### Index Summary
+
+| Index Type | Count |
+|---|---:|
+| Primary indexes | 8 |
+| Additional unique indexes | 7 |
+| Explicit non-unique indexes | 17 |
+| **Total logical indexes** | **32** |
+
+All nine foreign key relationships have supporting indexes.
+
+Composite indexes are designed according to common filtering,
+sorting, relationship lookup and pagination requirements.
+Actual index selection depends on query patterns and the
+database query optimizer.
+
+
 Indexes support:
 
 - Email-based account lookup
